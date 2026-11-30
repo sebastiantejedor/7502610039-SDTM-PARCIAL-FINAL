@@ -37,3 +37,27 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Archivos compilados de Java
+*.class
+*.jar
+*.war
+*.ear
+
+
+# IntelliJ IDEA
+.idea/
+out/
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Configuracion del sistema operativo
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de editores
+*.swp
+*.swo
