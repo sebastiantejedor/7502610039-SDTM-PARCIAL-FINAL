@@ -1,70 +1,56 @@
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
-    public abstract class Persona {
+public abstract class Persona {
 
-        private String identificacion;
-        private String nombre;
-        private String apellido;
-        private int edad;
-        private String correo;
-        private String telefono;
+    private String nombre;
+    private String identificacion;
+    private int edad;
+    private String telefono;
+    private String correo;
 
-        public Persona(String identificacion, String nombre, String apellido,
-                       int edad, String correo, String telefono) {
-            this.identificacion = identificacion;
-            this.nombre = nombre;
-            this.apellido = apellido;
-            this.edad = edad;
-            this.correo = correo;
-            this.telefono = telefono;
+    public Persona(String nombre, String identificacion,
+                   int edad, String telefono, String correo) {
+        this.nombre = nombre;
+        this.identificacion = identificacion;
+        this.edad = edad;
+        this.telefono = telefono;
+        this.correo = correo;
+    }
+
+    public String consultarInformacion() {
+        return "Nombre: " + nombre
+                + "\nIdentificacion: " + identificacion
+                + "\nEdad: " + edad
+                + "\nTelefono: " + telefono
+                + "\nCorreo: " + correo;
+    }
+
+    public void actualizarTelefono(String nuevoTelefono) {
+        if (nuevoTelefono == null || nuevoTelefono.isBlank()) {
+            throw new IllegalArgumentException("El telefono no puede estar vacio.");
         }
 
-        public String getIdentificacion() {
-            return identificacion;
-        }
+        this.telefono = nuevoTelefono.trim();
+    }
 
-        public void setIdentificacion(String identificacion) {
-            this.identificacion = identificacion;
-        }
+    public String getNombre() {
+        return nombre;
+    }
 
-        public String getNombre() {
-            return nombre;
-        }
+    public String getIdentificacion() {
+        return identificacion;
+    }
 
-        public void setNombre(String nombre) {
-            this.nombre = nombre;
-        }
+    public int getEdad() {
+        return edad;
+    }
 
-        public String getApellido() {
-            return apellido;
-        }
+    public String getTelefono() {
+        return telefono;
+    }
 
-        public void setApellido(String apellido) {
-            this.apellido = apellido;
-        }
-
-        public int getEdad() {
-            return edad;
-        }
-
-        public void setEdad(int edad) {
-            this.edad = edad;
-        }
-
-        public String getCorreo() {
-            return correo;
-        }
-
-        public void setCorreo(String correo) {
-            this.correo = correo;
-        }
-
-        public String getTelefono() {
-            return telefono;
-        }
-
-        public void setTelefono(String telefono) {
-            this.telefono = telefono;
-        }
-
+    public String getCorreo() {
+        return correo;
+    }
 }
+
