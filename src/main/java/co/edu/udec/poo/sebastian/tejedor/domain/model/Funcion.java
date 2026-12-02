@@ -1,0 +1,53 @@
+
+package co.edu.udec.poo.sebastian.tejedor.domain.model;
+
+public class Funcion {
+
+    private String nombre;
+    private String descripcion;
+    private String areaResponsable;
+    private String estado;
+
+    public Funcion(String nombre, String descripcion,
+                   String areaResponsable, String estado) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.areaResponsable = areaResponsable;
+        this.estado = estado;
+    }
+
+    public void completarFuncion() {
+        this.estado = "Completada";
+    }
+
+    public void actualizarDescripcion(String nuevaDescripcion) {
+        if (nuevaDescripcion == null || nuevaDescripcion.isBlank()) {
+            throw new IllegalArgumentException("La descripcion no puede estar vacia.");
+        }
+
+        this.descripcion = nuevaDescripcion.trim();
+    }
+
+    public String consultarInformacion() {
+        return "Funcion: " + nombre
+                + "\nDescripcion: " + descripcion
+                + "\nArea responsable: " + areaResponsable
+                + "\nEstado: " + estado;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public String getAreaResponsable() {
+        return areaResponsable;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+}
