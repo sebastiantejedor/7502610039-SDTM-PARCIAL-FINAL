@@ -1,49 +1,60 @@
-
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Aficionado extends Persona {
 
-    private String tipoMembresia;
-    private String equipoPreferido;
+    private String preferenciaEquipo;
+    private LocalDate fechaRegistro;
 
-    public Aficionado(String nombre, String identificacion,
-                      int edad, String telefono, String correo,
-                      String tipoMembresia, String equipoPreferido) {
+    private List<Entrada> entradas;
+    private List<RespuestaEncuesta> respuestas;
 
-        super(nombre, identificacion, edad, telefono, correo);
+    public Aficionado(String identificacion, String nombre,
+                      String apellido, int edad,
+                      String correo, String telefono,
+                      String preferenciaEquipo) {
 
-        this.tipoMembresia = tipoMembresia;
-        this.equipoPreferido = equipoPreferido;
+        super(identificacion, nombre, apellido, edad, correo, telefono);
+
+        this.preferenciaEquipo = preferenciaEquipo;
+        this.fechaRegistro = LocalDate.now();
+
+        this.entradas = new ArrayList<>();
+        this.respuestas = new ArrayList<>();
     }
 
-    public void actualizarPreferenciaEquipo(String nuevoEquipo) {
-        if (nuevoEquipo == null || nuevoEquipo.isBlank()) {
-            throw new IllegalArgumentException("El equipo preferido no puede estar vacio.");
+    public void comprarEntrada(Entrada entrada) {
+        if (entrada == null) {
+            throw new IllegalArgumentException("La entrada no puede ser nula.");
         }
 
-        this.equipoPreferido = nuevoEquipo.trim();
+        entradas.add(entrada);
     }
 
-    public void actualizarMembresia(String nuevaMembresia) {
-        if (nuevaMembresia == null || nuevaMembresia.isBlank()) {
-            throw new IllegalArgumentException("La membresia no puede estar vacia.");
+    public void participarEncuesta(RespuestaEncuesta respuesta) {
+        if (respuesta == null) {
+            throw new IllegalArgumentException("La respuesta no puede ser nula.");
         }
 
-        this.tipoMembresia = nuevaMembresia.trim();
+        respuestas.add(respuesta);
     }
 
-    @Override
-    public String consultarInformacion() {
-        return super.consultarInformacion()
-                + "\nTipo de membresia: " + tipoMembresia
-                + "\nEquipo preferido: " + equipoPreferido;
+    public List<Entrada> consultarEntradas() {
+        return List.copyOf(entradas);
     }
 
-    public String getTipoMembresia() {
-        return tipoMembresia;
+    public String getPreferenciaEquipo() {
+        return preferenciaEquipo;
     }
 
-    public String getEquipoPreferido() {
-        return equipoPreferido;
+    public LocalDate getFechaRegistro() {
+        return fechaRegistro;
+    }
+
+    public List<RespuestaEncuesta> getRespuestas() {
+        return List.copyOf(respuestas);
     }
 }
