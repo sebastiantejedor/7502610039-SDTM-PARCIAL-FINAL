@@ -1,56 +1,81 @@
+
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
 public abstract class Persona {
 
-    private String nombre;
     private String identificacion;
+    private String nombre;
+    private String apellido;
     private int edad;
-    private String telefono;
     private String correo;
+    private String telefono;
 
-    public Persona(String nombre, String identificacion,
-                   int edad, String telefono, String correo) {
-        this.nombre = nombre;
+    public Persona(String identificacion, String nombre, String apellido,
+                   int edad, String correo, String telefono) {
+
         this.identificacion = identificacion;
+        this.nombre = nombre;
+        this.apellido = apellido;
         this.edad = edad;
-        this.telefono = telefono;
         this.correo = correo;
+        this.telefono = telefono;
     }
 
-    public String consultarInformacion() {
-        return "Nombre: " + nombre
-                + "\nIdentificacion: " + identificacion
-                + "\nEdad: " + edad
-                + "\nTelefono: " + telefono
-                + "\nCorreo: " + correo;
+    // Constructor temporal para mantener las subclases actuales funcionando.
+    protected Persona(String nombre, String identificacion,
+                      int edad, String telefono, String correo) {
+
+        this(identificacion, nombre, "", edad, correo, telefono);
     }
 
-    public void actualizarTelefono(String nuevoTelefono) {
-        if (nuevoTelefono == null || nuevoTelefono.isBlank()) {
-            throw new IllegalArgumentException("El telefono no puede estar vacio.");
+    public String obtenerNombreCompleto() {
+        if (apellido == null || apellido.isBlank()) {
+            return nombre;
         }
 
-        this.telefono = nuevoTelefono.trim();
+        return nombre + " " + apellido;
     }
 
-    public String getNombre() {
-        return nombre;
+    public void actualizarDatos(String nombre, String apellido,
+                                int edad, String correo, String telefono) {
+
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.edad = edad;
+        this.correo = correo;
+        this.telefono = telefono;
+    }
+
+    // Metodo temporal mientras actualizamos las subclases.
+    public String consultarInformacion() {
+        return "Nombre: " + obtenerNombreCompleto()
+                + "\nIdentificacion: " + identificacion
+                + "\nEdad: " + edad
+                + "\nCorreo: " + correo
+                + "\nTelefono: " + telefono;
     }
 
     public String getIdentificacion() {
         return identificacion;
     }
 
-    public int getEdad() {
-        return edad;
+    public String getNombre() {
+        return nombre;
     }
 
-    public String getTelefono() {
-        return telefono;
+    public String getApellido() {
+        return apellido;
+    }
+
+    public int getEdad() {
+        return edad;
     }
 
     public String getCorreo() {
         return correo;
     }
-}
 
+    public String getTelefono() {
+        return telefono;
+    }
+}
