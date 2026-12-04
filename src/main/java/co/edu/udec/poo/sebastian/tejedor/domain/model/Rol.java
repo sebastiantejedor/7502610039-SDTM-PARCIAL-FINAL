@@ -31,6 +31,11 @@ public class Rol {
                 + "\nEstado: " + estado;
     }
 
+    public String consultarRol() {
+        return "Nombre del rol: " + nombre
+                + "\nDescripcion: " + descripcion;
+    }
+
     public String getNombre() {
         return nombre;
     }
