@@ -1,45 +1,32 @@
 
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Jugador extends Persona {
 
     private int numeroCamiseta;
     private String posicion;
-    private String estado;
+    private List<EstadisticaJugador> estadisticas;
 
-    public Jugador(String nombre, String identificacion,
-                   int edad, String telefono, String correo,
-                   int numeroCamiseta, String posicion, String estado) {
+    public Jugador(String identificacion, String nombre, String apellido,
+                   int edad, String correo, String telefono,
+                   int numeroCamiseta, String posicion) {
 
-        super(nombre, identificacion, edad, telefono, correo);
+        super(identificacion, nombre, apellido, edad, correo, telefono);
 
         this.numeroCamiseta = numeroCamiseta;
         this.posicion = posicion;
-        this.estado = estado;
+        this.estadisticas = new ArrayList<>();
     }
 
-    public void actualizarPosicion(String nuevaPosicion) {
-        if (nuevaPosicion == null || nuevaPosicion.isBlank()) {
-            throw new IllegalArgumentException("La posicion no puede estar vacia.");
+    public void registrarEstadistica(EstadisticaJugador estadistica) {
+        if (estadistica == null) {
+            throw new IllegalArgumentException("La estadistica no puede ser nula.");
         }
 
-        this.posicion = nuevaPosicion.trim();
-    }
-
-    public void actualizarEstado(String nuevoEstado) {
-        if (nuevoEstado == null || nuevoEstado.isBlank()) {
-            throw new IllegalArgumentException("El estado no puede estar vacio.");
-        }
-
-        this.estado = nuevoEstado.trim();
-    }
-
-    @Override
-    public String consultarInformacion() {
-        return super.consultarInformacion()
-                + "\nNumero de camiseta: " + numeroCamiseta
-                + "\nPosicion: " + posicion
-                + "\nEstado: " + estado;
+        estadisticas.add(estadistica);
     }
 
     public int getNumeroCamiseta() {
@@ -50,7 +37,7 @@ public class Jugador extends Persona {
         return posicion;
     }
 
-    public String getEstado() {
-        return estado;
+    public List<EstadisticaJugador> getEstadisticas() {
+        return List.copyOf(estadisticas);
     }
 }

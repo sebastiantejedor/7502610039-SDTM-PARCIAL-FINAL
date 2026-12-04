@@ -1,57 +1,28 @@
-
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
 public class PersonalLogistico extends Persona {
 
-    private String cargo;
-    private String areaResponsable;
-    private String estado;
+    private Rol rol;
 
-    public PersonalLogistico(String nombre, String identificacion,
-                             int edad, String telefono, String correo,
-                             String cargo, String areaResponsable,
-                             String estado) {
+    public PersonalLogistico(String identificacion, String nombre,
+                             String apellido, int edad,
+                             String correo, String telefono,
+                             Rol rol) {
 
-        super(nombre, identificacion, edad, telefono, correo);
+        super(identificacion, nombre, apellido, edad, correo, telefono);
 
-        this.cargo = cargo;
-        this.areaResponsable = areaResponsable;
-        this.estado = estado;
-    }
-
-    public void asignarFuncion(String nuevaArea) {
-        if (nuevaArea == null || nuevaArea.isBlank()) {
-            throw new IllegalArgumentException("El area no puede estar vacia.");
+        if (rol == null) {
+            throw new IllegalArgumentException("El rol no puede ser nulo.");
         }
 
-        this.areaResponsable = nuevaArea.trim();
+        this.rol = rol;
     }
 
-    public void actualizarEstado(String nuevoEstado) {
-        if (nuevoEstado == null || nuevoEstado.isBlank()) {
-            throw new IllegalArgumentException("El estado no puede estar vacio.");
-        }
-
-        this.estado = nuevoEstado.trim();
+    public void consultarFunciones() {
+        System.out.println(rol.consultarRol());
     }
 
-    @Override
-    public String consultarInformacion() {
-        return super.consultarInformacion()
-                + "\nCargo: " + cargo
-                + "\nArea responsable: " + areaResponsable
-                + "\nEstado: " + estado;
-    }
-
-    public String getCargo() {
-        return cargo;
-    }
-
-    public String getAreaResponsable() {
-        return areaResponsable;
-    }
-
-    public String getEstado() {
-        return estado;
+    public Rol getRol() {
+        return rol;
     }
 }

@@ -1,48 +1,30 @@
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DirectorTecnico extends Persona {
 
-    private String nacionalidad;
-    private int experienciaAnios;
-    private String estrategia;
+    private List<CambioTactico> cambiosTacticos;
 
-    public DirectorTecnico(String nombre, String identificacion,
-                           int edad, String telefono, String correo,
-                           String nacionalidad, int experienciaAnios,
-                           String estrategia) {
+    public DirectorTecnico(String identificacion, String nombre,
+                           String apellido, int edad,
+                           String correo, String telefono) {
 
-        super(nombre, identificacion, edad, telefono, correo);
+        super(identificacion, nombre, apellido, edad, correo, telefono);
 
-        this.nacionalidad = nacionalidad;
-        this.experienciaAnios = experienciaAnios;
-        this.estrategia = estrategia;
+        this.cambiosTacticos = new ArrayList<>();
     }
 
-    public void actualizarEstrategia(String nuevaEstrategia) {
-        if (nuevaEstrategia == null || nuevaEstrategia.isBlank()) {
-            throw new IllegalArgumentException("La estrategia no puede estar vacia.");
+    public void registrarCambioTactico(CambioTactico cambio) {
+        if (cambio == null) {
+            throw new IllegalArgumentException("El cambio tactico no puede ser nulo.");
         }
 
-        this.estrategia = nuevaEstrategia.trim();
+        cambiosTacticos.add(cambio);
     }
 
-    @Override
-    public String consultarInformacion() {
-        return super.consultarInformacion()
-                + "\nNacionalidad: " + nacionalidad
-                + "\nExperiencia: " + experienciaAnios + " anios"
-                + "\nEstrategia: " + estrategia;
-    }
-
-    public String getNacionalidad() {
-        return nacionalidad;
-    }
-
-    public int getExperienciaAnios() {
-        return experienciaAnios;
-    }
-
-    public String getEstrategia() {
-        return estrategia;
+    public List<CambioTactico> getCambiosTacticos() {
+        return List.copyOf(cambiosTacticos);
     }
 }
