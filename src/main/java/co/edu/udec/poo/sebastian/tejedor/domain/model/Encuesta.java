@@ -1,4 +1,8 @@
+
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Encuesta {
 
@@ -8,6 +12,8 @@ public class Encuesta {
     private String fechaCierre;
     private String estado;
 
+    private List<RespuestaEncuesta> respuestas;
+
     public Encuesta(String titulo, String pregunta,
                     String fechaCreacion, String fechaCierre,
                     String estado) {
@@ -16,6 +22,7 @@ public class Encuesta {
         this.fechaCreacion = fechaCreacion;
         this.fechaCierre = fechaCierre;
         this.estado = estado;
+        this.respuestas = new ArrayList<>();
     }
 
     public void abrirEncuesta() {
@@ -26,12 +33,24 @@ public class Encuesta {
         this.estado = "Cerrada";
     }
 
+    public void agregarRespuesta(RespuestaEncuesta respuesta) {
+        if (respuesta == null) {
+            throw new IllegalArgumentException("La respuesta no puede ser nula.");
+        }
+
+        if (!respuestas.contains(respuesta)) {
+            respuestas.add(respuesta);
+            respuesta.asignarEncuesta(this);
+        }
+    }
+
     public String consultarInformacion() {
         return "Encuesta: " + titulo
                 + "\nPregunta: " + pregunta
                 + "\nFecha de creacion: " + fechaCreacion
                 + "\nFecha de cierre: " + fechaCierre
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nCantidad de respuestas: " + respuestas.size();
     }
 
     public String getTitulo() {
@@ -52,5 +71,9 @@ public class Encuesta {
 
     public String getEstado() {
         return estado;
+    }
+
+    public List<RespuestaEncuesta> getRespuestas() {
+        return new ArrayList<>(respuestas);
     }
 }
