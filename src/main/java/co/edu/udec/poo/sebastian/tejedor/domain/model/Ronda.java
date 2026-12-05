@@ -6,34 +6,32 @@ import java.util.List;
 
 public class Ronda {
 
-    private int numero;
     private String nombre;
-    private String tipo;
+    private int numero;
+    private String fechaInicio;
+    private String fechaFin;
     private String estado;
 
-    private Campeonato campeonato;
     private List<Partido> partidos;
-    private List<ClasificacionEquipo> clasificaciones;
 
-    public Ronda(int numero, String nombre, String tipo, String estado) {
+    public Ronda(String nombre, int numero, String fechaInicio,
+                 String fechaFin, String estado) {
 
-        this.numero = numero;
         this.nombre = nombre;
-        this.tipo = tipo;
+        this.numero = numero;
+        this.fechaInicio = fechaInicio;
+        this.fechaFin = fechaFin;
         this.estado = estado;
 
         this.partidos = new ArrayList<>();
-        this.clasificaciones = new ArrayList<>();
     }
 
-    public void asignarCampeonato(Campeonato campeonato) {
-        if (campeonato == null) {
-            throw new IllegalArgumentException(
-                    "El campeonato no puede ser nulo."
-            );
-        }
+    public void iniciarRonda() {
+        this.estado = "En curso";
+    }
 
-        this.campeonato = campeonato;
+    public void finalizarRonda() {
+        this.estado = "Finalizada";
     }
 
     public void agregarPartido(Partido partido) {
@@ -45,54 +43,43 @@ public class Ronda {
 
         if (!partidos.contains(partido)) {
             partidos.add(partido);
-        }
-    }
 
-    public void registrarClasificacion(ClasificacionEquipo clasificacion) {
-        if (clasificacion == null) {
-            throw new IllegalArgumentException(
-                    "La clasificacion no puede ser nula."
-            );
+            if (partido.getRonda() != this) {
+                partido.asignarRonda(this);
+            }
         }
-
-        if (!clasificaciones.contains(clasificacion)) {
-            clasificaciones.add(clasificacion);
-        }
-    }
-
-    public void programarPartidos() {
-        this.estado = "Programada";
     }
 
     public List<Partido> consultarPartidos() {
         return List.copyOf(partidos);
     }
 
-    public List<ClasificacionEquipo> determinarClasificados() {
-        return List.copyOf(clasificaciones);
-    }
-
-    public int getNumero() {
-        return numero;
+    public String consultarInformacion() {
+        return "Ronda: " + nombre
+                + "\nNumero: " + numero
+                + "\nFecha de inicio: " + fechaInicio
+                + "\nFecha de finalizacion: " + fechaFin
+                + "\nEstado: " + estado
+                + "\nCantidad de partidos: " + partidos.size();
     }
 
     public String getNombre() {
         return nombre;
     }
 
-    public String getTipo() {
-        return tipo;
+    public int getNumero() {
+        return numero;
+    }
+
+    public String getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public String getFechaFin() {
+        return fechaFin;
     }
 
     public String getEstado() {
         return estado;
-    }
-
-    public Campeonato getCampeonato() {
-        return campeonato;
-    }
-
-    public List<ClasificacionEquipo> getClasificaciones() {
-        return List.copyOf(clasificaciones);
     }
 }

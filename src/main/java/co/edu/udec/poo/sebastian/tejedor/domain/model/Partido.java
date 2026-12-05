@@ -128,7 +128,10 @@ public class Partido {
             );
         }
 
-        eventos.add(evento);
+        if (!eventos.contains(evento)) {
+            eventos.add(evento);
+            evento.asignarPartido(this);
+        }
     }
 
     public void agregarRevisionVAR(RevisionVAR revision) {
