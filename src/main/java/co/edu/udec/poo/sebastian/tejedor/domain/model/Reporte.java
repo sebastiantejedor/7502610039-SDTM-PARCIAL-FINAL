@@ -10,15 +10,22 @@ public class Reporte {
     private String responsable;
     private String estado;
 
+    private Campeonato campeonato;
+
     public Reporte(String titulo, String tipo, String descripcion,
                    String fechaGeneracion, String responsable,
-                   String estado) {
+                   String estado, Campeonato campeonato) {
+        if (campeonato == null) {
+            throw new IllegalArgumentException("El campeonato no puede ser nulo.");
+        }
+
         this.titulo = titulo;
         this.tipo = tipo;
         this.descripcion = descripcion;
         this.fechaGeneracion = fechaGeneracion;
         this.responsable = responsable;
         this.estado = estado;
+        this.campeonato = campeonato;
     }
 
     public void generarReporte() {
@@ -39,7 +46,8 @@ public class Reporte {
                 + "\nDescripcion: " + descripcion
                 + "\nFecha de generacion: " + fechaGeneracion
                 + "\nResponsable: " + responsable
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nCampeonato: " + campeonato.getNombre();
     }
 
     public String getTitulo() {
@@ -64,5 +72,9 @@ public class Reporte {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Campeonato getCampeonato() {
+        return campeonato;
     }
 }
