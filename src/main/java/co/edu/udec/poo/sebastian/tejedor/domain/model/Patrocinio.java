@@ -1,3 +1,4 @@
+
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
 public class Patrocinio {
@@ -9,15 +10,22 @@ public class Patrocinio {
     private String fechaFin;
     private String estado;
 
+    private Campeonato campeonato;
+    private Publicidad publicidad;
+
     public Patrocinio(String nombrePatrocinador, String tipoAporte,
                       double valorAporte, String fechaInicio,
-                      String fechaFin, String estado) {
+                      String fechaFin, String estado,
+                      Campeonato campeonato, Publicidad publicidad) {
+
         this.nombrePatrocinador = nombrePatrocinador;
         this.tipoAporte = tipoAporte;
         this.valorAporte = valorAporte;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
         this.estado = estado;
+        this.campeonato = campeonato;
+        this.publicidad = publicidad;
     }
 
     public void activarPatrocinio() {
@@ -34,7 +42,9 @@ public class Patrocinio {
                 + "\nValor del aporte: " + valorAporte
                 + "\nFecha de inicio: " + fechaInicio
                 + "\nFecha de finalizacion: " + fechaFin
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nCampeonato: " + (campeonato != null ? "Asignado" : "No asignado")
+                + "\nPublicidad: " + (publicidad != null ? "Asignada" : "No asignada");
     }
 
     public String getNombrePatrocinador() {
@@ -59,5 +69,13 @@ public class Patrocinio {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Campeonato getCampeonato() {
+        return campeonato;
+    }
+
+    public Publicidad getPublicidad() {
+        return publicidad;
     }
 }
