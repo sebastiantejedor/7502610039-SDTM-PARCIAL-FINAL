@@ -9,12 +9,24 @@ public class Inscripcion {
     private String estado;
     private String numeroRegistro;
 
+    private Campeonato campeonato;
+    private Equipo equipo;
+
     public Inscripcion(LocalDate fechaInscripcion, String estado,
-                       String numeroRegistro) {
+                       String numeroRegistro, Campeonato campeonato,
+                       Equipo equipo) {
+
+        if (campeonato == null || equipo == null) {
+            throw new IllegalArgumentException(
+                    "El campeonato y el equipo son obligatorios."
+            );
+        }
 
         this.fechaInscripcion = fechaInscripcion;
         this.estado = estado;
         this.numeroRegistro = numeroRegistro;
+        this.campeonato = campeonato;
+        this.equipo = equipo;
     }
 
     public void registrarInscripcion() {
@@ -32,7 +44,9 @@ public class Inscripcion {
     public String consultarInformacion() {
         return "Numero de registro: " + numeroRegistro
                 + "\nFecha de inscripcion: " + fechaInscripcion
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nEquipo: " + equipo.getNombre()
+                + "\nCampeonato: " + campeonato.getNombre();
     }
 
     public LocalDate getFechaInscripcion() {
@@ -45,5 +59,13 @@ public class Inscripcion {
 
     public String getNumeroRegistro() {
         return numeroRegistro;
+    }
+
+    public Campeonato getCampeonato() {
+        return campeonato;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
     }
 }
