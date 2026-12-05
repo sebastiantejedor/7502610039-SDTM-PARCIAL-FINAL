@@ -7,11 +7,34 @@ public class DesignacionArbitral {
     private String rolArbitral;
     private String estado;
 
+    private Partido partido;
+    private Arbitro arbitro;
+
     public DesignacionArbitral(String fechaAsignacion,
                                String rolArbitral, String estado) {
         this.fechaAsignacion = fechaAsignacion;
         this.rolArbitral = rolArbitral;
         this.estado = estado;
+    }
+
+    public void asignarPartido(Partido partido) {
+        if (partido == null) {
+            throw new IllegalArgumentException(
+                    "El partido no puede ser nulo."
+            );
+        }
+
+        this.partido = partido;
+    }
+
+    public void asignarArbitro(Arbitro arbitro) {
+        if (arbitro == null) {
+            throw new IllegalArgumentException(
+                    "El arbitro no puede ser nulo."
+            );
+        }
+
+        this.arbitro = arbitro;
     }
 
     public void confirmarDesignacion() {
@@ -39,5 +62,12 @@ public class DesignacionArbitral {
     public String getEstado() {
         return estado;
     }
-}
 
+    public Partido getPartido() {
+        return partido;
+    }
+
+    public Arbitro getArbitro() {
+        return arbitro;
+    }
+}
