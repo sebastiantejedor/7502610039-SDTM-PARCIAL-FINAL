@@ -1,6 +1,9 @@
 
 package co.edu.udec.poo.sebastian.tejedor.domain.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Ronda {
 
     private String nombre;
@@ -9,13 +12,18 @@ public class Ronda {
     private String fechaFin;
     private String estado;
 
+    private List<Partido> partidos;
+
     public Ronda(String nombre, int numero, String fechaInicio,
                  String fechaFin, String estado) {
+
         this.nombre = nombre;
         this.numero = numero;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
         this.estado = estado;
+
+        this.partidos = new ArrayList<>();
     }
 
     public void iniciarRonda() {
@@ -26,12 +34,33 @@ public class Ronda {
         this.estado = "Finalizada";
     }
 
+    public void agregarPartido(Partido partido) {
+        if (partido == null) {
+            throw new IllegalArgumentException(
+                    "El partido no puede ser nulo."
+            );
+        }
+
+        if (!partidos.contains(partido)) {
+            partidos.add(partido);
+
+            if (partido.getRonda() != this) {
+                partido.asignarRonda(this);
+            }
+        }
+    }
+
+    public List<Partido> consultarPartidos() {
+        return List.copyOf(partidos);
+    }
+
     public String consultarInformacion() {
         return "Ronda: " + nombre
                 + "\nNumero: " + numero
                 + "\nFecha de inicio: " + fechaInicio
                 + "\nFecha de finalizacion: " + fechaFin
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nCantidad de partidos: " + partidos.size();
     }
 
     public String getNombre() {

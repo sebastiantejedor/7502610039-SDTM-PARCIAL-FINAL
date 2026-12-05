@@ -10,15 +10,34 @@ public class EstadisticaEquipo {
     private int tirosDeEsquina;
     private int goles;
 
+    private Equipo equipo;
+    private Partido partido;
+
     public EstadisticaEquipo(int posesion, int tirosTotales,
                              int tirosAlArco, int faltas,
-                             int tirosDeEsquina, int goles) {
+                             int tirosDeEsquina, int goles,
+                             Equipo equipo, Partido partido) {
+
+        if (posesion < 0 || posesion > 100
+                || tirosTotales < 0 || tirosAlArco < 0
+                || faltas < 0 || tirosDeEsquina < 0 || goles < 0) {
+            throw new IllegalArgumentException(
+                    "Las estadisticas deben tener valores validos.");
+        }
+
+        if (equipo == null || partido == null) {
+            throw new IllegalArgumentException(
+                    "El equipo y el partido son obligatorios.");
+        }
+
         this.posesion = posesion;
         this.tirosTotales = tirosTotales;
         this.tirosAlArco = tirosAlArco;
         this.faltas = faltas;
         this.tirosDeEsquina = tirosDeEsquina;
         this.goles = goles;
+        this.equipo = equipo;
+        this.partido = partido;
     }
 
     public void registrarGol() {
@@ -26,7 +45,9 @@ public class EstadisticaEquipo {
     }
 
     public String consultarEstadisticas() {
-        return "Posesion: " + posesion + "%"
+        return "Equipo: " + equipo.getNombre()
+                + "\nPartido: " + partido.consultarResultado()
+                + "\nPosesion: " + posesion + "%"
                 + "\nTiros totales: " + tirosTotales
                 + "\nTiros al arco: " + tirosAlArco
                 + "\nFaltas: " + faltas
@@ -56,5 +77,13 @@ public class EstadisticaEquipo {
 
     public int getGoles() {
         return goles;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public Partido getPartido() {
+        return partido;
     }
 }

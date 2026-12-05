@@ -12,10 +12,28 @@ public class ClasificacionEquipo {
     private int golesFavor;
     private int golesContra;
 
+    private Equipo equipo;
+    private Campeonato campeonato;
+
     public ClasificacionEquipo(int posicion, int partidosJugados,
                                int partidosGanados, int partidosEmpatados,
                                int partidosPerdidos, int puntos,
-                               int golesFavor, int golesContra) {
+                               int golesFavor, int golesContra,
+                               Equipo equipo, Campeonato campeonato) {
+
+        if (posicion < 1 || partidosJugados < 0
+                || partidosGanados < 0 || partidosEmpatados < 0
+                || partidosPerdidos < 0 || puntos < 0
+                || golesFavor < 0 || golesContra < 0) {
+            throw new IllegalArgumentException(
+                    "Los valores de la clasificacion deben ser validos.");
+        }
+
+        if (equipo == null || campeonato == null) {
+            throw new IllegalArgumentException(
+                    "El equipo y el campeonato son obligatorios.");
+        }
+
         this.posicion = posicion;
         this.partidosJugados = partidosJugados;
         this.partidosGanados = partidosGanados;
@@ -24,6 +42,8 @@ public class ClasificacionEquipo {
         this.puntos = puntos;
         this.golesFavor = golesFavor;
         this.golesContra = golesContra;
+        this.equipo = equipo;
+        this.campeonato = campeonato;
     }
 
     public void registrarVictoria() {
@@ -48,7 +68,8 @@ public class ClasificacionEquipo {
     }
 
     public String consultarClasificacion() {
-        return "Posicion: " + posicion
+        return "Equipo: " + equipo.getNombre()
+                + "\nPosicion: " + posicion
                 + "\nPartidos jugados: " + partidosJugados
                 + "\nPartidos ganados: " + partidosGanados
                 + "\nPartidos empatados: " + partidosEmpatados
@@ -89,5 +110,13 @@ public class ClasificacionEquipo {
 
     public int getGolesContra() {
         return golesContra;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public Campeonato getCampeonato() {
+        return campeonato;
     }
 }

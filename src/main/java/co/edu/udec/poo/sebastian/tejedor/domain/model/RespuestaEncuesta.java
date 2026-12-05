@@ -8,12 +8,21 @@ public class RespuestaEncuesta {
     private String tipoParticipante;
     private String estado;
 
+    private Encuesta encuesta;
+
     public RespuestaEncuesta(String respuesta, String fechaRespuesta,
                              String tipoParticipante, String estado) {
         this.respuesta = respuesta;
         this.fechaRespuesta = fechaRespuesta;
         this.tipoParticipante = tipoParticipante;
         this.estado = estado;
+    }
+
+    public void asignarEncuesta(Encuesta encuesta) {
+        if (encuesta == null) {
+            throw new IllegalArgumentException("La encuesta no puede ser nula.");
+        }
+        this.encuesta = encuesta;
     }
 
     public void registrarRespuesta() {
@@ -32,7 +41,8 @@ public class RespuestaEncuesta {
         return "Respuesta: " + respuesta
                 + "\nFecha: " + fechaRespuesta
                 + "\nTipo de participante: " + tipoParticipante
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nEncuesta: " + (encuesta != null ? encuesta.getTitulo() : "Sin asignar");
     }
 
     public String getRespuesta() {
@@ -49,5 +59,9 @@ public class RespuestaEncuesta {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Encuesta getEncuesta() {
+        return encuesta;
     }
 }

@@ -7,13 +7,20 @@ public class Funcion {
     private String descripcion;
     private String areaResponsable;
     private String estado;
+    private Rol rol;
 
     public Funcion(String nombre, String descripcion,
-                   String areaResponsable, String estado) {
+                   String areaResponsable, String estado, Rol rol) {
+
+        if (rol == null) {
+            throw new IllegalArgumentException("La funcion debe pertenecer a un rol.");
+        }
+
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.areaResponsable = areaResponsable;
         this.estado = estado;
+        this.rol = rol;
     }
 
     public void completarFuncion() {
@@ -32,7 +39,8 @@ public class Funcion {
         return "Funcion: " + nombre
                 + "\nDescripcion: " + descripcion
                 + "\nArea responsable: " + areaResponsable
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nRol: " + rol.getNombre();
     }
 
     public String getNombre() {
@@ -49,5 +57,9 @@ public class Funcion {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Rol getRol() {
+        return rol;
     }
 }

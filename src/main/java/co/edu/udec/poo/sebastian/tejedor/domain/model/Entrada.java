@@ -8,14 +8,23 @@ public class Entrada {
     private double precio;
     private String fechaCompra;
     private String estado;
+    private Aficionado aficionado;
 
     public Entrada(String codigo, String localidad, double precio,
-                   String fechaCompra, String estado) {
+                   String fechaCompra, String estado, Aficionado aficionado) {
+
+        if (aficionado == null) {
+            throw new IllegalArgumentException(
+                    "La entrada debe pertenecer a un aficionado."
+            );
+        }
+
         this.codigo = codigo;
         this.localidad = localidad;
         this.precio = precio;
         this.fechaCompra = fechaCompra;
         this.estado = estado;
+        this.aficionado = aficionado;
     }
 
     public void venderEntrada() {
@@ -31,7 +40,8 @@ public class Entrada {
                 + "\nLocalidad: " + localidad
                 + "\nPrecio: " + precio
                 + "\nFecha de compra: " + fechaCompra
-                + "\nEstado: " + estado;
+                + "\nEstado: " + estado
+                + "\nAficionado: " + aficionado.getNombre();
     }
 
     public String getCodigo() {
@@ -52,5 +62,9 @@ public class Entrada {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Aficionado getAficionado() {
+        return aficionado;
     }
 }

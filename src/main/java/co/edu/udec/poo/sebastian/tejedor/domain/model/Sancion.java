@@ -9,13 +9,34 @@ public class Sancion {
     private int partidosSuspendidos;
     private String estado;
 
+    private Jugador jugador;
+    private Partido partido;
+
     public Sancion(String tipo, String motivo, String fecha,
-                   int partidosSuspendidos, String estado) {
+                   int partidosSuspendidos, String estado,
+                   Jugador jugador, Partido partido) {
+
+        if (tipo == null || tipo.isBlank()
+                || motivo == null || motivo.isBlank()
+                || fecha == null || fecha.isBlank()
+                || estado == null || estado.isBlank()
+                || partidosSuspendidos < 0) {
+            throw new IllegalArgumentException(
+                    "Los datos de la sancion deben ser validos.");
+        }
+
+        if (jugador == null || partido == null) {
+            throw new IllegalArgumentException(
+                    "El jugador y el partido son obligatorios.");
+        }
+
         this.tipo = tipo;
         this.motivo = motivo;
         this.fecha = fecha;
         this.partidosSuspendidos = partidosSuspendidos;
         this.estado = estado;
+        this.jugador = jugador;
+        this.partido = partido;
     }
 
     public void aplicarSancion() {
@@ -27,7 +48,9 @@ public class Sancion {
     }
 
     public String consultarInformacion() {
-        return "Tipo de sancion: " + tipo
+        return "Jugador: " + jugador.getNombre()
+                + "\nPartido: " + partido.consultarResultado()
+                + "\nTipo de sancion: " + tipo
                 + "\nMotivo: " + motivo
                 + "\nFecha: " + fecha
                 + "\nPartidos suspendidos: " + partidosSuspendidos
@@ -52,5 +75,13 @@ public class Sancion {
 
     public String getEstado() {
         return estado;
+    }
+
+    public Jugador getJugador() {
+        return jugador;
+    }
+
+    public Partido getPartido() {
+        return partido;
     }
 }
